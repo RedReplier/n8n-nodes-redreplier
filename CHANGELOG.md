@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Website Update takes Ignored Keywords, one word or phrase per line, which replaces the website's ignore list, and a Clear Ignore List toggle that empties it. Website outputs carry `ignoredKeywords`.
+
 ## 0.3.0
 
 - Array filters (statuses, sources, keywords) are sent as repeated query keys, so the API applies them. Before, they were ignored, including the trigger's NEW status filter.

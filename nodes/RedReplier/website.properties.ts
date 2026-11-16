@@ -61,7 +61,7 @@ export const websiteProperties: INodeProperties[] = [
 				name: 'Update',
 				value: 'update',
 				action: 'Update a website',
-				description: 'Rename a website or rewrite its description',
+				description: 'Rename a website, rewrite its description or set its ignore list',
 				routing: {
 					request: { method: 'PATCH', url: '=/websites/{{$parameter.websiteId}}' },
 				},
@@ -126,6 +126,34 @@ export const websiteProperties: INodeProperties[] = [
 		description:
 			'New product description. RedReplier scores mentions against it. Leave empty to keep the current one.',
 		routing: { send: { type: 'body', property: 'description', value: '={{ $value || undefined }}' } },
+	},
+	{
+		displayName: 'Ignored Keywords',
+		name: 'ignoredKeywords',
+		type: 'string',
+		typeOptions: { rows: 4 },
+		default: '',
+		placeholder: 'hiring\njob post',
+		displayOptions: { show: { resource: ['website'], operation: ['update'] } },
+		description:
+			'One word or phrase per line, up to 100 of 255 characters each. Replaces the whole ignore list: mentions whose title or text contains one, ignoring case, leave every mention list and count, and new ones are hidden as they arrive. List every entry to keep. Leave empty to keep the current list.',
+		routing: {
+			send: {
+				type: 'body',
+				property: 'ignoredKeywords',
+				value:
+					'={{ $parameter.clearIgnoredKeywords ? [] : ($value ? $value.split("\\n").map((k) => k.trim()).filter(Boolean) : undefined) }}',
+			},
+		},
+	},
+	{
+		displayName: 'Clear Ignore List',
+		name: 'clearIgnoredKeywords',
+		type: 'boolean',
+		default: false,
+		displayOptions: { show: { resource: ['website'], operation: ['update'] } },
+		description:
+			'Whether to empty the ignore list and bring its hidden mentions back. Ignored Keywords is not sent when this is on.',
 	},
 	{
 		displayName: 'Keywords',

@@ -1,0 +1,27 @@
+.github/workflows/ci.yml
+  s_645be8adecd724::t_963a8b925c2489 21-23,28,31,34,37
+.github/workflows/publish.yml
+  s_645be8adecd724::t_e996cf76da703e 14,78-80,85,88
+package.json
+  s_645be8adecd724::t_e3ae2663f17006 6
+pnpm-lock.yaml
+  s_645be8adecd724::t_b9b471c1fdcc06 1-7052
+pnpm-workspace.yaml
+  s_645be8adecd724::t_267d6468f2a877 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1b53d7a4f16cd3728b7154d643498c1ae91e8955",
+  "prompts": {},
+  "sessions": {
+    "s_645be8adecd724": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f3928954-f37d-41c3-8984-c1ed7915c876",
+        "model": "unknown"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
